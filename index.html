@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ollo — Design System Preview</title>
+  <link rel="stylesheet" href="ollo_design-system.css" />
+  <style>
+    /* Preview-only styles */
+    .ds-section {
+      max-width: 1100px;
+      margin: 0 auto var(--space-16);
+    }
+    .ds-section-title {
+      font-size: var(--text-xs);
+      font-weight: var(--font-bold);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-widest);
+      color: var(--color-primary-500);
+      margin-bottom: var(--space-6);
+      padding-bottom: var(--space-3);
+      border-bottom: 2px solid var(--color-primary-100);
+    }
+    .ds-subsection-title {
+      font-size: var(--text-sm);
+      font-weight: var(--font-semibold);
+      color: var(--text-secondary);
+      margin-bottom: var(--space-3);
+      margin-top: var(--space-6);
+    }
+    .ds-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+    .ds-row-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .ds-preview-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      margin-bottom: var(--space-6);
+    }
+    .ds-preview-dark {
+      background-color: var(--color-surface-dark-900);
+      border: none;
+    }
+    /* Color swatch */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: var(--space-3);
+    }
+    .color-swatch {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-default);
+    }
+    .color-swatch-block {
+      height: 60px;
+    }
+    .color-swatch-info {
+      padding: var(--space-2) var(--space-3);
+      background: var(--color-gray-0);
+    }
+    .color-swatch-name {
+      font-size: var(--text-xs);
+      font-weight: var(--font-semibold);
+      color: var(--text-primary);
+    }
+    .color-swatch-hex {
+      font-size: 10px;
+      color: var(--text-secondary);
+      font-family: var(--font-family-mono);
+    }
+    /* Shadow preview */
+    .shadow-card-preview {
+      padding: var(--space-6);
+      border-radius: var(--radius-xl);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      font-weight: var(--font-medium);
+    }
+    /* Nav preview labels */
+    .preview-page {
+      padding: var(--space-8) 0;
+    }
+    /* Sidebar demo */
+    .sidebar-demo {
+      position: relative;
+      height: 520px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-default);
+      display: flex;
+    }
+    .sidebar-demo .sidebar {
+      position: relative;
+      min-height: unset;
+      height: 100%;
+    }
+    .sidebar-demo-content {
+      flex: 1;
+      background-color: var(--bg-page);
+      padding: var(--space-8);
+    }
+    /* Table demo */
+    .table-demo {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-default);
+    }
+    /* Top nav for preview */
+    .preview-topnav {
+      position: sticky;
+      top: 0;
+      background: var(--color-surface-dark-900);
+      z-index: 100;
+      padding: var(--space-3) var(--space-8);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    .preview-topnav-logo {
+      font-size: var(--text-xl);
+      font-weight: var(--font-bold);
+      color: var(--color-gray-0);
+      letter-spacing: -1px;
+    }
+    .preview-topnav-title {
+      font-size: var(--text-sm);
+      color: var(--color-gray-400);
+      padding-left: var(--space-4);
+      border-left: 1px solid var(--color-surface-dark-700);
+    }
+    .preview-nav {
+      display: flex;
+      gap: var(--space-1);
+      margin-left: var(--space-4);
+      flex-wrap: wrap;
+    }
+    .preview-nav a {
+      font-size: var(--text-xs);
+      color: var(--color-gray-400);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .preview-nav a:hover {
+      background-color: var(--color-surface-dark-700);
+      color: var(--color-gray-0);
+    }
+    .preview-body {
+      padding: var(--space-12) var(--space-8);
+    }
+    /* Spacing demo */
+    .spacing-row {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+    .spacing-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .spacing-visual {
+      background-color: var(--color-primary-200);
+      border-radius: var(--radius-sm);
+    }
+    .spacing-label {
+      font-size: 10px;
+      color: var(--text-secondary);
+      font-family: var(--font-family-mono);
+      text-align: center;
+    }
+    /* Radius demo */
+    .radius-grid {
+      display: flex;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+    .radius-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .radius-visual {
+      width: 64px;
+      height: 64px;
+      background-color: var(--color-primary-100);
+      border: 2px solid var(--color-primary-300);
+    }
+    .radius-label {
+      font-size: 10px;
+      color: var(--text-secondary);
+      font-family: var(--font-family-mono);
+      text-align: center;
+    }
+    /* Login page preview wrapper */
+    .login-preview-wrap {
+      height: 520px;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-default);
+    }
+    .login-preview-wrap .auth-layout {
+      height: 100%;
+    }
+    .login-preview-wrap .auth-form-section {
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top nav -->
+  <nav class="preview-topnav">
+    <svg width="72" height="38" viewBox="0 0 134 70" fill="none" aria-label="Ollo">
+      <circle cx="24" cy="46" r="20" fill="white"/>
+      <polygon points="49,66 61,66 72,4 60,4" fill="white"/>
+      <polygon points="73,66 85,66 87,4 76,4" fill="white"/>
+      <circle cx="110" cy="46" r="20" fill="white"/>
+    </svg>
+    <span class="preview-topnav-title">Design System Preview — v1.0</span>
+    <div class="preview-nav">
+      <a href="#colors">Cores</a>
+      <a href="#typography">Tipografia</a>
+      <a href="#spacing">Espaçamento</a>
+      <a href="#buttons">Botões</a>
+      <a href="#inputs">Inputs</a>
+      <a href="#badges">Badges</a>
+      <a href="#cards">Cards</a>
+      <a href="#sidebar">Sidebar</a>
+      <a href="#table">Tabela</a>
+      <a href="#progress">Progress</a>
+      <a href="#avatars">Avatars</a>
+      <a href="#modal">Modal</a>
+      <a href="#toast">Toast</a>
+      <a href="#empty">Empty State</a>
+      <a href="#login">Login</a>
+      <a href="#candidate">Candidato</a>
+    </div>
+  </nav>
+
+  <div class="preview-body">
+
+    <!-- ======================================================
+         COLORS
+    ====================================================== -->
+    <section class="ds-section" id="colors">
+      <h2 class="ds-section-title">01 — Cores</h2>
+
+      <p class="ds-subsection-title">Brand Palette (PDFs)</p>
+      <div class="color-grid">
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#0080FF"></div>
+          <div class="color-swatch-info">
+            <div class="color-swatch-name">Brand Blue</div>
+            <div class="color-swatch-hex">#0080FF</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#00E5D4"></div>
+          <div class="color-swatch-info">
+            <div class="color-swatch-name">Brand Cyan</div>
+            <div class="color-swatch-hex">#00E5D4</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#FF00C8"></div>
+          <div class="color-swatch-info">
+            <div class="color-swatch-name">Brand Magenta</div>
+            <div class="color-swatch-hex">#FF00C8</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#FFD43B"></div>
+          <div class="color-swatch-info">
+            <div class="color-swatch-name">Brand Yellow</div>
+            <div class="color-swatch-hex">#FFD43B</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="ds-subsection-title">Primary — Periwinkle (cor do logo)</p>
+      <div class="color-grid">
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#F0F0FE; border-bottom:1px solid #eee"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Primary 50</div><div class="color-swatch-hex">#F0F0FE</div></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#C3C5FB"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Primary 200</div><div class="color-swatch-hex">#C3C5FB</div></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#8589F7"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Primary 400</div><div class="color-swatch-hex">#8589F7</div></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#6B70F5"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Primary 500 ★</div><div class="color-swatch-hex">#6B70F5</div></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#5156D9"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Primary 600</div><div class="color-swatch-hex">#5156D9</div></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#2A2E9E"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Primary 800</div><div class="color-swatch-hex">#2A2E9E</div></div>
+        </div>
+      </div>
+
+      <p class="ds-subsection-title">Neutral Grays</p>
+      <div class="color-grid">
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#F8F8FB; border-bottom:1px solid #eee"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Gray 50</div><div class="color-swatch-hex">#F8F8FB</div></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#E4E3EE"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Gray 200</div><div class="color-swatch-hex">#E4E3EE</div></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#A8A4BE"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Gray 400</div><div class="color-swatch-hex">#A8A4BE</div></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#6B6880"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Gray 500</div><div class="color-swatch-hex">#6B6880</div></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#1E1C30"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Gray 800</div><div class="color-swatch-hex">#1E1C30</div></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#0F0B1E"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Sidebar BG</div><div class="color-swatch-hex">#0F0B1E</div></div>
+        </div>
+      </div>
+
+      <p class="ds-subsection-title">Semânticas</p>
+      <div class="color-grid">
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#10B981"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Success</div><div class="color-swatch-hex">#10B981</div></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#F59E0B"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Warning</div><div class="color-swatch-hex">#F59E0B</div></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#EF4444"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Danger</div><div class="color-swatch-hex">#EF4444</div></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-block" style="background:#3B82F6"></div>
+          <div class="color-swatch-info"><div class="color-swatch-name">Info</div><div class="color-swatch-hex">#3B82F6</div></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         TYPOGRAPHY
+    ====================================================== -->
+    <section class="ds-section" id="typography">
+      <h2 class="ds-section-title">02 — Tipografia</h2>
+      <div class="ds-preview-box">
+        <div style="margin-bottom:var(--space-6)">
+          <span class="text-xs" style="color:var(--text-secondary);font-family:var(--font-family-mono)">Inter — font-family-base</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+          <div style="display:flex;align-items:baseline;gap:var(--space-6)">
+            <span style="font-size:10px;color:var(--text-secondary);width:80px;font-family:var(--font-family-mono);flex-shrink:0">text-4xl / 36px</span>
+            <span style="font-size:var(--text-4xl);font-weight:var(--font-bold);line-height:1">Dashboard</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:var(--space-6)">
+            <span style="font-size:10px;color:var(--text-secondary);width:80px;font-family:var(--font-family-mono);flex-shrink:0">text-3xl / 30px</span>
+            <span style="font-size:var(--text-3xl);font-weight:var(--font-bold)">Projetos Ativos</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:var(--space-6)">
+            <span style="font-size:10px;color:var(--text-secondary);width:80px;font-family:var(--font-family-mono);flex-shrink:0">text-2xl / 24px</span>
+            <span style="font-size:var(--text-2xl);font-weight:var(--font-semibold)">Pool de Talentos</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:var(--space-6)">
+            <span style="font-size:10px;color:var(--text-secondary);width:80px;font-family:var(--font-family-mono);flex-shrink:0">text-xl / 20px</span>
+            <span style="font-size:var(--text-xl);font-weight:var(--font-semibold)">Novo Projeto</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:var(--space-6)">
+            <span style="font-size:10px;color:var(--text-secondary);width:80px;font-family:var(--font-family-mono);flex-shrink:0">text-lg / 18px</span>
+            <span style="font-size:var(--text-lg);font-weight:var(--font-medium)">Convidar Talento</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:var(--space-6)">
+            <span style="font-size:10px;color:var(--text-secondary);width:80px;font-family:var(--font-family-mono);flex-shrink:0">text-base / 16px</span>
+            <span style="font-size:var(--text-base)">Gerencie projetos, talentos e pagamentos em uma única plataforma integrada.</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:var(--space-6)">
+            <span style="font-size:10px;color:var(--text-secondary);width:80px;font-family:var(--font-family-mono);flex-shrink:0">text-sm / 14px</span>
+            <span style="font-size:var(--text-sm);color:var(--text-secondary)">Visão geral da plataforma Ollo · Contato · Habilidades · Data Cadastro</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:var(--space-6)">
+            <span style="font-size:10px;color:var(--text-secondary);width:80px;font-family:var(--font-family-mono);flex-shrink:0">text-xs / 12px</span>
+            <span style="font-size:var(--text-xs);text-transform:uppercase;letter-spacing:var(--tracking-wider);color:var(--text-secondary);font-weight:var(--font-semibold)">TOTAL DE PROJETOS · STATUS · TALENTOS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         SPACING
+    ====================================================== -->
+    <section class="ds-section" id="spacing">
+      <h2 class="ds-section-title">03 — Espaçamento</h2>
+      <div class="ds-preview-box">
+        <div class="spacing-row">
+          <div class="spacing-block">
+            <div class="spacing-visual" style="width:4px;height:4px"></div>
+            <div class="spacing-label">space-1<br/>4px</div>
+          </div>
+          <div class="spacing-block">
+            <div class="spacing-visual" style="width:8px;height:8px"></div>
+            <div class="spacing-label">space-2<br/>8px</div>
+          </div>
+          <div class="spacing-block">
+            <div class="spacing-visual" style="width:12px;height:12px"></div>
+            <div class="spacing-label">space-3<br/>12px</div>
+          </div>
+          <div class="spacing-block">
+            <div class="spacing-visual" style="width:16px;height:16px"></div>
+            <div class="spacing-label">space-4<br/>16px</div>
+          </div>
+          <div class="spacing-block">
+            <div class="spacing-visual" style="width:20px;height:20px"></div>
+            <div class="spacing-label">space-5<br/>20px</div>
+          </div>
+          <div class="spacing-block">
+            <div class="spacing-visual" style="width:24px;height:24px"></div>
+            <div class="spacing-label">space-6<br/>24px</div>
+          </div>
+          <div class="spacing-block">
+            <div class="spacing-visual" style="width:32px;height:32px"></div>
+            <div class="spacing-label">space-8<br/>32px</div>
+          </div>
+          <div class="spacing-block">
+            <div class="spacing-visual" style="width:40px;height:40px"></div>
+            <div class="spacing-label">space-10<br/>40px</div>
+          </div>
+          <div class="spacing-block">
+            <div class="spacing-visual" style="width:48px;height:48px"></div>
+            <div class="spacing-label">space-12<br/>48px</div>
+          </div>
+          <div class="spacing-block">
+            <div class="spacing-visual" style="width:64px;height:64px"></div>
+            <div class="spacing-label">space-16<br/>64px</div>
+          </div>
+        </div>
+        <div style="margin-top:var(--space-8)">
+          <p class="ds-subsection-title" style="margin-top:0">Border Radius</p>
+          <div class="radius-grid">
+            <div class="radius-block"><div class="radius-visual" style="border-radius:0"></div><div class="radius-label">none<br/>0px</div></div>
+            <div class="radius-block"><div class="radius-visual" style="border-radius:4px"></div><div class="radius-label">sm<br/>4px</div></div>
+            <div class="radius-block"><div class="radius-visual" style="border-radius:8px"></div><div class="radius-label">md<br/>8px</div></div>
+            <div class="radius-block"><div class="radius-visual" style="border-radius:12px"></div><div class="radius-label">lg<br/>12px</div></div>
+            <div class="radius-block"><div class="radius-visual" style="border-radius:16px"></div><div class="radius-label">xl<br/>16px</div></div>
+            <div class="radius-block"><div class="radius-visual" style="border-radius:24px"></div><div class="radius-label">2xl<br/>24px</div></div>
+            <div class="radius-block"><div class="radius-visual" style="border-radius:9999px;width:80px;height:36px"></div><div class="radius-label">full<br/>pill</div></div>
+          </div>
+        </div>
+        <div style="margin-top:var(--space-8)">
+          <p class="ds-subsection-title" style="margin-top:0">Sombras</p>
+          <div class="spacing-row" style="align-items:stretch">
+            <div class="shadow-card-preview" style="box-shadow:var(--shadow-xs)">shadow-xs</div>
+            <div class="shadow-card-preview" style="box-shadow:var(--shadow-sm)">shadow-sm</div>
+            <div class="shadow-card-preview" style="box-shadow:var(--shadow-md)">shadow-md</div>
+            <div class="shadow-card-preview" style="box-shadow:var(--shadow-lg)">shadow-lg</div>
+            <div class="shadow-card-preview" style="box-shadow:var(--shadow-xl)">shadow-xl</div>
+            <div class="shadow-card-preview" style="box-shadow:var(--shadow-card)">shadow-card</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         BUTTONS
+    ====================================================== -->
+    <section class="ds-section" id="buttons">
+      <h2 class="ds-section-title">04 — Botões</h2>
+      <div class="ds-preview-box">
+        <p class="ds-subsection-title" style="margin-top:0">Variantes</p>
+        <div class="ds-row">
+          <button class="btn btn-primary">+ Novo Projeto</button>
+          <button class="btn btn-secondary">Ver todos →</button>
+          <button class="btn btn-ghost">Cancelar</button>
+          <button class="btn btn-danger">Excluir</button>
+        </div>
+
+        <p class="ds-subsection-title">Tamanhos</p>
+        <div class="ds-row" style="align-items:center">
+          <button class="btn btn-primary btn-sm">Pequeno</button>
+          <button class="btn btn-primary">Médio (padrão)</button>
+          <button class="btn btn-primary btn-lg">Grande</button>
+        </div>
+
+        <p class="ds-subsection-title">Estados</p>
+        <div class="ds-row">
+          <button class="btn btn-primary">Ativo</button>
+          <button class="btn btn-primary" disabled>Desabilitado</button>
+          <button class="btn btn-secondary">Outlined</button>
+          <button class="btn btn-secondary" disabled>Outlined Disabled</button>
+        </div>
+
+        <p class="ds-subsection-title">Com ícone (SVG placeholder)</p>
+        <div class="ds-row">
+          <button class="btn btn-primary">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Convidar Talento
+          </button>
+          <button class="btn btn-secondary">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/></svg>
+            Filtrar
+          </button>
+          <button class="btn-icon" style="border:1.5px solid var(--border-default);border-radius:var(--radius-md);padding:var(--space-2);color:var(--text-secondary)">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         INPUTS
+    ====================================================== -->
+    <section class="ds-section" id="inputs">
+      <h2 class="ds-section-title">05 — Inputs & Forms</h2>
+      <div class="ds-preview-box">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)">
+          <div class="input-wrapper">
+            <label class="input-label">E-mail</label>
+            <div style="position:relative">
+              <svg class="input-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+              <input class="input input-with-icon" type="email" placeholder="seu@email.com" />
+            </div>
+          </div>
+
+          <div class="input-wrapper">
+            <label class="input-label">Senha</label>
+            <div style="position:relative">
+              <svg class="input-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+              <input class="input input-with-icon" type="password" placeholder="Digite sua senha" />
+              <svg class="input-icon-right" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+          </div>
+
+          <div class="input-wrapper">
+            <label class="input-label">Busca</label>
+            <input class="input input-search" type="text" placeholder="Buscar por nome, SKU, cliente..." />
+          </div>
+
+          <div class="input-wrapper">
+            <label class="input-label">Status</label>
+            <select class="input select">
+              <option>Todos</option>
+              <option>Em Andamento</option>
+              <option>Concluído</option>
+              <option>Pausado</option>
+            </select>
+          </div>
+
+          <div class="input-wrapper">
+            <label class="input-label">Campo com erro</label>
+            <input class="input input-error" type="text" value="email-invalido" />
+            <span class="input-error-msg">E-mail inválido. Verifique o formato.</span>
+          </div>
+
+          <div class="input-wrapper">
+            <label class="input-label">Campo com dica</label>
+            <input class="input" type="text" placeholder="Ex: PRJ2026001" />
+            <span class="input-hint">O SKU é gerado automaticamente se deixado em branco.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         BADGES
+    ====================================================== -->
+    <section class="ds-section" id="badges">
+      <h2 class="ds-section-title">06 — Badges & Tags</h2>
+      <div class="ds-preview-box">
+        <p class="ds-subsection-title" style="margin-top:0">Status de Projeto</p>
+        <div class="ds-row">
+          <span class="badge badge-success status-em-andamento">Em Andamento</span>
+          <span class="badge badge-info status-concluido">Concluído</span>
+          <span class="badge badge-warning status-pausado">Pausado</span>
+          <span class="badge badge-danger status-cancelado">Cancelado</span>
+          <span class="badge badge-neutral status-inativo">Inativo</span>
+        </div>
+
+        <p class="ds-subsection-title">Status de Talento</p>
+        <div class="ds-row">
+          <span class="badge badge-success status-ativo">Ativo</span>
+          <span class="badge badge-neutral status-inativo">Inativo</span>
+          <span class="badge badge-warning status-pendente">Pendente</span>
+        </div>
+
+        <p class="ds-subsection-title">Tags de Habilidades</p>
+        <div class="ds-row">
+          <span class="tag">SAP BW</span>
+          <span class="tag">SAP ABAP</span>
+          <span class="tag">SAP SAC</span>
+          <span class="tag">Design</span>
+          <span class="tag">UX & UI</span>
+          <span class="tag">Motion Design</span>
+          <span class="tag">Redação</span>
+          <span class="tag">Planejamento</span>
+          <span class="tag">+ 8</span>
+        </div>
+
+        <p class="ds-subsection-title">Badge de Contagem (header)</p>
+        <div class="ds-row">
+          <div style="display:flex;align-items:center;gap:var(--space-2)">
+            <span style="font-size:var(--text-xl);font-weight:var(--font-bold)">Projetos</span>
+            <span class="badge badge-primary" style="font-size:var(--text-xs)">3 projetos</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--space-2)">
+            <span style="font-size:var(--text-xl);font-weight:var(--font-bold)">Talentos</span>
+            <span class="badge badge-primary" style="font-size:var(--text-xs)">15 talentos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         CARDS
+    ====================================================== -->
+    <section class="ds-section" id="cards">
+      <h2 class="ds-section-title">07 — Cards</h2>
+
+      <p class="ds-subsection-title">Stat Cards (Dashboard)</p>
+      <div class="stats-grid" style="margin-bottom:var(--space-6)">
+        <div class="stat-card" style="flex-direction:row;align-items:center;justify-content:space-between">
+          <div>
+            <div class="stat-card-label">Projetos Ativos</div>
+            <div class="stat-card-value">3</div>
+          </div>
+          <div class="stat-card-icon stat-card-icon-purple">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+        </div>
+        <div class="stat-card" style="flex-direction:row;align-items:center;justify-content:space-between">
+          <div>
+            <div class="stat-card-label">Clientes</div>
+            <div class="stat-card-value">4</div>
+          </div>
+          <div class="stat-card-icon stat-card-icon-green">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg>
+          </div>
+        </div>
+        <div class="stat-card" style="flex-direction:row;align-items:center;justify-content:space-between">
+          <div>
+            <div class="stat-card-label">Talentos</div>
+            <div class="stat-card-value">15</div>
+          </div>
+          <div class="stat-card-icon stat-card-icon-blue">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+          </div>
+        </div>
+        <div class="stat-card" style="flex-direction:row;align-items:center;justify-content:space-between">
+          <div>
+            <div class="stat-card-label">Receita Total</div>
+            <div class="stat-card-value" style="font-size:var(--text-2xl)">£148.196</div>
+          </div>
+          <div class="stat-card-icon stat-card-icon-yellow">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <p class="ds-subsection-title">Card de Projeto (lista)</p>
+      <div class="card" style="margin-bottom:var(--space-4)">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Q2.26 — Unilever UK BW</div>
+            <div class="card-subtitle">PRJ2026003</div>
+          </div>
+          <span class="badge badge-success status-em-andamento">Em Andamento</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)">
+          <span style="font-size:var(--text-sm);color:var(--text-secondary)">Unilever UK</span>
+          <span style="font-size:var(--text-sm);font-weight:var(--font-semibold)">£111.064,90</span>
+        </div>
+        <div class="progress-labeled">
+          <div class="progress-label"><span>Progresso</span><span>23%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:23%"></div></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-4)">
+          <div class="avatar-group">
+            <div class="avatar avatar-sm" style="background:var(--color-primary-100);color:var(--color-primary-600)">R</div>
+            <div class="avatar avatar-sm" style="background:var(--color-success-100);color:var(--color-success-600)">B</div>
+            <div class="avatar avatar-sm" style="background:var(--color-brand-yellow-100);color:var(--color-brand-yellow-600)">A</div>
+            <div class="avatar avatar-sm" style="background:var(--color-gray-100);color:var(--color-gray-500);font-size:var(--text-xs)">+3</div>
+          </div>
+          <span style="font-size:var(--text-xs);color:var(--text-secondary)">Início: 31/03/2026</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         SIDEBAR
+    ====================================================== -->
+    <section class="ds-section" id="sidebar">
+      <h2 class="ds-section-title">08 — Sidebar & Navegação</h2>
+      <div class="sidebar-demo">
+        <div class="sidebar">
+          <!-- Logo -->
+          <div class="sidebar-logo">
+            <svg width="72" height="38" viewBox="0 0 134 70" fill="none" aria-label="Ollo">
+              <circle cx="24" cy="46" r="20" fill="white"/>
+              <polygon points="49,66 61,66 72,4 60,4" fill="white"/>
+              <polygon points="73,66 85,66 87,4 76,4" fill="white"/>
+              <circle cx="110" cy="46" r="20" fill="white"/>
+            </svg>
+          </div>
+
+          <!-- Nav -->
+          <nav class="sidebar-nav">
+            <a class="sidebar-nav-item active" href="#">
+              <svg class="sidebar-nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              Dashboard
+            </a>
+            <a class="sidebar-nav-item" href="#">
+              <svg class="sidebar-nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+              Projetos
+            </a>
+            <a class="sidebar-nav-item" href="#">
+              <svg class="sidebar-nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/></svg>
+              Clientes
+            </a>
+            <a class="sidebar-nav-item" href="#">
+              <svg class="sidebar-nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+              Talentos
+            </a>
+            <a class="sidebar-nav-item" href="#">
+              <svg class="sidebar-nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Pagamentos
+            </a>
+          </nav>
+
+          <!-- User area -->
+          <div class="sidebar-user">
+            <div class="sidebar-user-info">
+              <div class="sidebar-user-avatar">A</div>
+              <div>
+                <div class="sidebar-user-name">Admin</div>
+                <div class="sidebar-user-status">Online agora</div>
+              </div>
+            </div>
+            <div class="sidebar-logout">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/></svg>
+              Sair
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-demo-content">
+          <div class="page-header">
+            <div class="page-title-group">
+              <div class="page-title">
+                <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="color:var(--color-primary-500)"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                Dashboard
+              </div>
+              <div class="page-subtitle">Visão geral da plataforma Ollo</div>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card" style="flex-direction:row;align-items:center;justify-content:space-between">
+              <div><div class="stat-card-label">Projetos Ativos</div><div class="stat-card-value">3</div></div>
+              <div class="stat-card-icon stat-card-icon-purple">
+                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </div>
+            </div>
+            <div class="stat-card" style="flex-direction:row;align-items:center;justify-content:space-between">
+              <div><div class="stat-card-label">Talentos</div><div class="stat-card-value">15</div></div>
+              <div class="stat-card-icon stat-card-icon-blue">
+                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         TABLE
+    ====================================================== -->
+    <section class="ds-section" id="table">
+      <h2 class="ds-section-title">09 — Tabela</h2>
+      <div class="toolbar">
+        <div class="toolbar-search">
+          <input class="input input-search" style="background:var(--color-gray-50)" placeholder="Buscar por nome, SKU, cliente..." />
+        </div>
+        <button class="btn btn-ghost btn-sm" style="border:1.5px solid var(--border-default);border-radius:var(--radius-full)">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/></svg>
+          Todos 3
+        </button>
+        <div class="view-toggle">
+          <button class="view-toggle-btn active">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </button>
+          <button class="view-toggle-btn">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+        <button class="btn btn-primary btn-sm">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          Novo Projeto
+        </button>
+      </div>
+      <div class="table-container" style="border-top:none;border-radius:0 0 var(--radius-xl) var(--radius-xl)">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Projeto</th>
+              <th>Cliente</th>
+              <th>Status</th>
+              <th>Budget</th>
+              <th>Talentos</th>
+              <th>Início</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div style="font-weight:var(--font-semibold)">Q2.26 — Unilever UK BW</div>
+                <div style="font-size:var(--text-xs);color:var(--text-secondary)">PRJ2026003</div>
+              </td>
+              <td><div style="display:flex;align-items:center;gap:var(--space-2)"><div class="avatar avatar-xs">U</div>Unilever UK</div></td>
+              <td><span class="badge badge-success status-em-andamento">Em Andamento</span></td>
+              <td>
+                <div style="font-weight:var(--font-medium)">£111.064,90</div>
+                <div class="progress" style="height:4px;margin-top:var(--space-1)"><div class="progress-bar" style="width:23%"></div></div>
+                <div style="font-size:10px;color:var(--text-secondary)">23%</div>
+              </td>
+              <td><div style="display:flex;align-items:center;gap:var(--space-1)"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="color:var(--color-primary-500)"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372A9.337 9.337 0 0021.625 18M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0z"/></svg>6</div></td>
+              <td style="font-size:var(--text-sm);color:var(--text-secondary)">31/03/2026</td>
+              <td>
+                <div class="table-actions">
+                  <button class="btn-icon" style="color:var(--text-secondary)"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg></button>
+                  <button class="btn-icon" style="color:var(--text-secondary)"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div style="font-weight:var(--font-semibold)">Project Test 2</div>
+                <div style="font-size:var(--text-xs);color:var(--text-secondary)">PRJ2026002</div>
+              </td>
+              <td><div style="display:flex;align-items:center;gap:var(--space-2)"><div class="avatar avatar-xs">T</div>Test Client</div></td>
+              <td><span class="badge badge-success status-em-andamento">Em Andamento</span></td>
+              <td>
+                <div style="font-weight:var(--font-medium)">£14.420,00</div>
+                <div class="progress" style="height:4px;margin-top:var(--space-1)"><div class="progress-bar" style="width:0%"></div></div>
+                <div style="font-size:10px;color:var(--text-secondary)">0%</div>
+              </td>
+              <td><div style="display:flex;align-items:center;gap:var(--space-1)"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="color:var(--color-primary-500)"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372A9.337 9.337 0 0021.625 18M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0z"/></svg>1</div></td>
+              <td style="font-size:var(--text-sm);color:var(--text-secondary)">31/03/2026</td>
+              <td>
+                <div class="table-actions">
+                  <button class="btn-icon" style="color:var(--text-secondary)"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg></button>
+                  <button class="btn-icon" style="color:var(--text-secondary)"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg></button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         PROGRESS
+    ====================================================== -->
+    <section class="ds-section" id="progress">
+      <h2 class="ds-section-title">10 — Progress Bars</h2>
+      <div class="ds-preview-box" style="display:flex;flex-direction:column;gap:var(--space-5)">
+        <div class="progress-labeled">
+          <div class="progress-label"><span>Progresso do Projeto (success)</span><span>23%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:23%"></div></div>
+        </div>
+        <div class="progress-labeled">
+          <div class="progress-label"><span>Budget consumido (primary)</span><span>58%</span></div>
+          <div class="progress"><div class="progress-bar progress-bar-primary" style="width:58%"></div></div>
+        </div>
+        <div class="progress-labeled">
+          <div class="progress-label"><span>Alocação (warning)</span><span>80%</span></div>
+          <div class="progress"><div class="progress-bar progress-bar-warning" style="width:80%"></div></div>
+        </div>
+        <div class="progress-labeled">
+          <div class="progress-label"><span>Acima do budget (danger)</span><span>100%</span></div>
+          <div class="progress"><div class="progress-bar progress-bar-danger" style="width:100%"></div></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         AVATARS
+    ====================================================== -->
+    <section class="ds-section" id="avatars">
+      <h2 class="ds-section-title">11 — Avatars</h2>
+      <div class="ds-preview-box">
+        <p class="ds-subsection-title" style="margin-top:0">Tamanhos</p>
+        <div class="ds-row" style="align-items:flex-end">
+          <div class="avatar avatar-xs">R</div>
+          <div class="avatar avatar-sm">B</div>
+          <div class="avatar avatar-md">A</div>
+          <div class="avatar avatar-lg">JV</div>
+          <div class="avatar avatar-xl">FT</div>
+          <div class="avatar avatar-2xl" style="background:var(--color-primary-500);color:white">
+            <svg width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+          </div>
+        </div>
+        <p class="ds-subsection-title">Avatar Group (talentos no projeto)</p>
+        <div class="avatar-group">
+          <div class="avatar avatar-sm" style="background:#E4D9FD;color:#6D28D9">R</div>
+          <div class="avatar avatar-sm" style="background:#D1FAE5;color:#047857">B</div>
+          <div class="avatar avatar-sm" style="background:#FEF3C7;color:#D97706">A</div>
+          <div class="avatar avatar-sm" style="background:#DBEAFE;color:#2563EB">J</div>
+          <div class="avatar avatar-sm" style="background:var(--color-gray-100);color:var(--color-gray-500);font-size:10px">+2</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         MODAL
+    ====================================================== -->
+    <section class="ds-section" id="modal">
+      <h2 class="ds-section-title">12 — Modal</h2>
+      <div style="position:relative;height:360px;background:var(--bg-overlay);border-radius:var(--radius-xl);display:flex;align-items:center;justify-content:center;overflow:hidden;">
+        <div class="modal" style="position:relative;z-index:1">
+          <div class="modal-header">
+            <div>
+              <div class="modal-title">Novo Projeto</div>
+            </div>
+            <div class="modal-close">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </div>
+          </div>
+          <div class="modal-body">
+            <div class="input-wrapper" style="margin-bottom:var(--space-4)">
+              <label class="input-label">Nome do Projeto</label>
+              <input class="input" type="text" placeholder="Ex: Q3.26 — Unilever UK" />
+            </div>
+            <div class="input-wrapper">
+              <label class="input-label">Cliente</label>
+              <select class="input select"><option>Selecione um cliente...</option><option>Unilever UK</option><option>Test Client</option></select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-ghost">Cancelar</button>
+            <button class="btn btn-primary">Criar Projeto</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         TOAST
+    ====================================================== -->
+    <section class="ds-section" id="toast">
+      <h2 class="ds-section-title">13 — Toast / Notificações</h2>
+      <div class="ds-preview-box" style="display:flex;flex-direction:column;gap:var(--space-3)">
+        <div class="toast toast-success">
+          <svg class="toast-icon" fill="none" viewBox="0 0 24 24" stroke="var(--color-success-500)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div class="toast-content"><div class="toast-title">Projeto criado com sucesso!</div><div class="toast-message">Q3.26 — Unilever UK BW foi adicionado.</div></div>
+        </div>
+        <div class="toast toast-warning">
+          <svg class="toast-icon" fill="none" viewBox="0 0 24 24" stroke="var(--color-warning-500)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126z"/></svg>
+          <div class="toast-content"><div class="toast-title">Budget próximo do limite</div><div class="toast-message">Q2.26 atingiu 80% do orçamento.</div></div>
+        </div>
+        <div class="toast toast-error">
+          <svg class="toast-icon" fill="none" viewBox="0 0 24 24" stroke="var(--color-danger-500)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+          <div class="toast-content"><div class="toast-title">Erro ao salvar</div><div class="toast-message">Verifique sua conexão e tente novamente.</div></div>
+        </div>
+        <div class="toast toast-info">
+          <svg class="toast-icon" fill="none" viewBox="0 0 24 24" stroke="var(--color-info-500)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+          <div class="toast-content"><div class="toast-title">Talento convidado</div><div class="toast-message">Convite enviado para roberta.alvarez@hotmail.com.</div></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         EMPTY STATE
+    ====================================================== -->
+    <section class="ds-section" id="empty">
+      <h2 class="ds-section-title">14 — Empty State</h2>
+      <div class="ds-preview-box">
+        <div class="empty-state">
+          <svg class="empty-state-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div class="empty-state-title">Nenhum pagamento pendente</div>
+          <div class="empty-state-desc">Quando houver pagamentos aguardando aprovação, eles aparecerão aqui.</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================
+         LOGIN PAGE
+    ====================================================== -->
+    <section class="ds-section" id="login">
+      <h2 class="ds-section-title">15 — Tela de Login</h2>
+      <div class="login-preview-wrap">
+        <div class="auth-layout">
+          <div class="auth-aside">
+            <div class="auth-aside-logo">
+              <svg width="96" height="50" viewBox="0 0 134 70" fill="none" aria-label="Ollo">
+                <circle cx="24" cy="46" r="20" fill="white"/>
+                <polygon points="49,66 61,66 72,4 60,4" fill="white"/>
+                <polygon points="73,66 85,66 87,4 76,4" fill="white"/>
+                <circle cx="110" cy="46" r="20" fill="white"/>
+              </svg>
+            </div>
+            <div class="auth-aside-headline">
+              A plataforma que<br/>
+              <span>conecta talentos</span><br/>
+              a oportunidades.
+            </div>
+            <div class="auth-aside-desc">
+              Gerencie projetos, talentos e pagamentos em uma única plataforma integrada.
+            </div>
+          </div>
+          <div class="auth-form-section">
+            <div class="auth-form-title">Entrar</div>
+            <div class="auth-form-subtitle">Entre na sua conta</div>
+            <div class="auth-form">
+              <div class="input-wrapper">
+                <label class="input-label">E-mail</label>
+                <div style="position:relative">
+                  <svg class="input-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                  <input class="input input-with-icon" type="email" placeholder="seu@email.com" />
+                </div>
+              </div>
+              <div class="input-wrapper">
+                <label class="input-label">Senha</label>
+                <div style="position:relative">
+                  <svg class="input-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                  <input class="input input-with-icon" type="password" placeholder="Digite sua senha" />
+                </div>
+                <a href="#" style="font-size:var(--text-sm);color:var(--color-primary-500);align-self:flex-end">Esqueceu sua senha?</a>
+              </div>
+              <button class="btn btn-primary btn-lg" style="width:100%">Entrar →</button>
+              <div class="auth-form-footer">
+                Não tem uma conta? <a href="#" style="color:var(--color-primary-500);font-weight:var(--font-semibold)">Cadastre-se</a>
+              </div>
+            </div>
+            <div class="auth-copyright">© 2026 Ollo. Todos os direitos reservados.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         16 — CANDIDATE PRESENTATION CARD
+         ===================================================== -->
+    <section class="ds-section" id="candidate">
+      <h2 class="ds-section-title">16 — Tela de Apresentação de Candidato</h2>
+      <p class="ds-subsection-title">card.candidate-card</p>
+
+      <div class="candidate-card">
+
+        <!-- Starburst decorations -->
+        <!-- Top-left burst -->
+        <svg class="candidate-card-burst candidate-card-burst--tl" width="160" height="160" viewBox="0 0 200 200" fill="currentColor">
+          <polygon points="
+            100,0  110,68  150,18  122,80  186,55
+            138,95  200,100  138,105  186,145
+            122,120  150,182  110,132  100,200
+            90,132   50,182   78,120   14,145
+            62,105    0,100   62,95    14,55
+            78,80    50,18   90,68"/>
+        </svg>
+        <!-- Top-right burst -->
+        <svg class="candidate-card-burst candidate-card-burst--tr" width="130" height="130" viewBox="0 0 200 200" fill="currentColor">
+          <polygon points="
+            100,0  110,68  150,18  122,80  186,55
+            138,95  200,100  138,105  186,145
+            122,120  150,182  110,132  100,200
+            90,132   50,182   78,120   14,145
+            62,105    0,100   62,95    14,55
+            78,80    50,18   90,68"/>
+        </svg>
+        <!-- Bottom-left burst -->
+        <svg class="candidate-card-burst candidate-card-burst--bl" width="100" height="100" viewBox="0 0 200 200" fill="currentColor">
+          <polygon points="
+            100,0  110,68  150,18  122,80  186,55
+            138,95  200,100  138,105  186,145
+            122,120  150,182  110,132  100,200
+            90,132   50,182   78,120   14,145
+            62,105    0,100   62,95    14,55
+            78,80    50,18   90,68"/>
+        </svg>
+        <!-- Bottom-right burst (small) -->
+        <svg class="candidate-card-burst candidate-card-burst--br" width="80" height="80" viewBox="0 0 200 200" fill="currentColor">
+          <polygon points="
+            100,0  110,68  150,18  122,80  186,55
+            138,95  200,100  138,105  186,145
+            122,120  150,182  110,132  100,200
+            90,132   50,182   78,120   14,145
+            62,105    0,100   62,95    14,55
+            78,80    50,18   90,68"/>
+        </svg>
+
+        <!-- Left column -->
+        <div class="candidate-card-left">
+          <img
+            class="candidate-card-photo"
+            src="https://i.pravatar.cc/300?img=12"
+            alt="Guilherme Vargas"
+          />
+          <div class="candidate-card-links">
+            <button class="candidate-card-link-btn">Linkedin</button>
+            <button class="candidate-card-link-btn">Portfólio</button>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div class="candidate-card-right">
+          <p class="candidate-card-location">@Brasil/Porto Alegre</p>
+          <h2 class="candidate-card-name">Guilherme Vargas</h2>
+          <p class="candidate-card-bio">
+            Guilherme é designer gráfico com mais de 8 anos de experiência, baseado em
+            Porto Alegre. Ao longo de sua trajetória, já colaborou com grandes marcas
+            como Danone, Unilever, Neugebauer, Fruki, Bimbo e Nestlé. Atualmente,
+            concentra sua atuação no desenvolvimento gráfico de embalagens e na criação
+            de identidades visuais para diferentes segmentos do mercado.
+          </p>
+          <div class="candidate-card-meta">
+            <p class="candidate-card-meta-item">Remuneração: <span>–</span></p>
+            <p class="candidate-card-meta-item">Disponibilidade: <span>–</span></p>
+            <p class="candidate-card-meta-item">Modelo de trabalho: <span>–</span></p>
+          </div>
+        </div>
+
+      </div><!-- /.candidate-card -->
+
+    </section>
+
+  </div><!-- /preview-body -->
+
+</body>
+</html>
